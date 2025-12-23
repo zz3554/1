@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}供应商详情 - 财务管理系统{% endblock %}
+
+{% block content %}
+    <h1>供应商详情</h1>
+    
+    <div class="action-buttons">
+        <a href="{{ url_for('views.edit_supplier', supplier_id=supplier.id) }}" class="btn btn-warning">编辑</a>
+        <a href="{{ url_for('views.supplier_list') }}" class="btn btn-default">返回列表</a>
+    </div>
+    
+    <table style="width: 100%; margin-top: 20px;">
+        <tr>
+            <th style="width: 200px; background-color: #f2f2f2;">供应商编码</th>
+            <td>{{ supplier.supplier_code }}</td>
+        </tr>
+        <tr>
+            <th style="width: 200px; background-color: #f2f2f2;">供应商名称</th>
+            <td>{{ supplier.name }}</td>
+        </tr>
+        <tr>
+            <th style="width: 200px; background-color: #f2f2f2;">联系人</th>
+            <td>{{ supplier.contact_person or '-' }}</td>
+        </tr>
+        <tr>
+            <th style="width: 200px; background-color: #f2f2f2;">联系电话</th>
+            <td>{{ supplier.phone or '-' }}</td>
+        </tr>
+        <tr>
+            <th style="width: 200px; background-color: #f2f2f2;">电子邮箱</th>
+            <td>{{ supplier.email or '-' }}</td>
+        </tr>
+        <tr>
+            <th style="width: 200px; background-color: #f2f2f2;">地址</th>
+            <td>{{ supplier.address or '-' }}</td>
+        </tr>
+        <tr>
+            <th style="width: 200px; background-color: #f2f2f2;">纳税人识别号</th>
+            <td>{{ supplier.tax_id or '-' }}</td>
+        </tr>
+        <tr>
+            <th style="width: 200px; background-color: #f2f2f2;">银行账号</th>
+            <td>{{ supplier.bank_account or '-' }}</td>
+        </tr>
+        <tr>
+            <th style="width: 200px; background-color: #f2f2f2;">开户银行</th>
+            <td>{{ supplier.bank_name or '-' }}</td>
+        </tr>
+        <tr>
+            <th style="width: 200px; background-color: #f2f2f2;">状态</th>
+            <td>{{ '启用' if supplier.status else '禁用' }}</td>
+        </tr>
+        <tr>
+            <th style="width: 200px; background-color: #f2f2f2;">创建时间</th>
+            <td>{{ supplier.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        </tr>
+        <tr>
+            <th style="width: 200px; background-color: #f2f2f2;">更新时间</th>
+            <td>{{ supplier.updated_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        </tr>
+    </table>
+{% endblock %}

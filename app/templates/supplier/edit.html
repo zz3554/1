@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}编辑供应商 - 财务管理系统{% endblock %}
+
+{% block content %}
+    <h1>编辑供应商</h1>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        
+        <div class="form-group">
+            {{ form.supplier_code.label }}<br>
+            {{ form.supplier_code(class="form-control") }}
+            {% for error in form.supplier_code.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.name.label }}<br>
+            {{ form.name(class="form-control") }}
+            {% for error in form.name.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.contact_person.label }}<br>
+            {{ form.contact_person(class="form-control") }}
+            {% for error in form.contact_person.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.phone.label }}<br>
+            {{ form.phone(class="form-control") }}
+            {% for error in form.phone.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.email.label }}<br>
+            {{ form.email(class="form-control") }}
+            {% for error in form.email.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.address.label }}<br>
+            <textarea name="{{ form.address.name }}" class="form-control" rows="3">{{ form.address.data if form.address.data else '' }}</textarea>
+            {% for error in form.address.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.tax_id.label }}<br>
+            {{ form.tax_id(class="form-control") }}
+            {% for error in form.tax_id.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.bank_account.label }}<br>
+            {{ form.bank_account(class="form-control") }}
+            {% for error in form.bank_account.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.bank_name.label }}<br>
+            {{ form.bank_name(class="form-control") }}
+            {% for error in form.bank_name.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.status.label }}<br>
+            {{ form.status }}
+        </div>
+        
+        <div class="action-buttons">
+            <button type="submit" class="btn btn-primary">更新供应商</button>
+            <a href="{{ url_for('views.supplier_list') }}" class="btn btn-default">取消</a>
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}资产负债表{% endblock %}
+{% block content %}
+<h1>资产负债表</h1>
+
+<div class="balance-sheet">
+    <div class="section">
+        <h2>资产</h2>
+        <table>
+            <tr>
+                <th>科目</th>
+                <th>金额</th>
+            </tr>
+            {% for item in assets %}
+            <tr>
+                <td>{{ item.account.code }} {{ item.account.name }}</td>
+                <td>{{ item.balance }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th>资产总计</th>
+                <th>{{ total_assets }}</th>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>负债及所有者权益</h2>
+        <h3>负债</h3>
+        <table>
+            <tr>
+                <th>科目</th>
+                <th>金额</th>
+            </tr>
+            {% for item in liabilities %}
+            <tr>
+                <td>{{ item.account.code }} {{ item.account.name }}</td>
+                <td>{{ item.balance }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th>负债总计</th>
+                <th>{{ total_liabilities }}</th>
+            </tr>
+        </table>
+
+        <h3>所有者权益</h3>
+        <table>
+            <tr>
+                <th>科目</th>
+                <th>金额</th>
+            </tr>
+            {% for item in equity %}
+            <tr>
+                <td>{{ item.account.code }} {{ item.account.name }}</td>
+                <td>{{ item.balance }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th>所有者权益总计</th>
+                <th>{{ total_equity }}</th>
+            </tr>
+        </table>
+
+        <table>
+            <tr>
+                <th>负债及所有者权益总计</th>
+                <th>{{ total_liabilities + total_equity }}</th>
+            </tr>
+        </table>
+    </div>
+</div>
+{% endblock %}

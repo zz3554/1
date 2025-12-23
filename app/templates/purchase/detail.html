@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}采购订单详情 - 财务管理系统{% endblock %}
+
+{% block content %}
+    <h1>采购订单详情</h1>
+    
+    <div class="detail-container">
+        <div class="detail-header">
+            <h2>{{ purchase_order.po_number }}</h2>
+            <div class="status-badge {{ purchase_order.status }}">{{ purchase_order.status }}</div>
+        </div>
+        
+        <div class="detail-info">
+            <div class="info-group">
+                <label>订单日期：</label>
+                <span>{{ purchase_order.order_date.strftime('%Y-%m-%d') }}</span>
+            </div>
+            
+            <div class="info-group">
+                <label>供应商：</label>
+                <span>{{ purchase_order.supplier.name }} ({{ purchase_order.supplier.supplier_code }})</span>
+            </div>
+            
+            <div class="info-group">
+                <label>制单人：</label>
+                <span>{{ purchase_order.created_by }}</span>
+            </div>
+            
+            <div class="info-group">
+                <label>创建时间：</label>
+                <span>{{ purchase_order.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+            </div>
+            
+            {% if purchase_order.updated_at != purchase_order.created_at %}
+            <div class="info-group">
+                <label>更新时间：</label>
+                <span>{{ purchase_order.updated_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+            </div>
+            {% endif %}
+        </div>
+        
+        <h3>采购订单明细</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>序号</th>
+                    <th>产品名称</th>
+                    <th>数量</th>
+                    <th>单价</th>
+                    <th>金额</th>
+                    <th>会计科目</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for detail in purchase_order.details %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ detail.product_name }}</td>
+                    <td>{{ detail.quantity }}</td>
+                    <td>{{ detail.unit_price }}</td>
+                    <td>{{ detail.amount }}</td>
+                    <td>
+                        {% if detail.account %}
+                            {{ detail.account.code }} - {{ detail.account.name }}
+                        {% else %}
+                            未指定
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-right"><strong>总金额：</strong></td>
+                    <td colspan="2"><strong>{{ purchase_order.total_amount }}</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+        
+        <div class="detail-actions">
+            <a href="{{ url_for('views.edit_purchase_order', po_id=purchase_order.id) }}" class="btn btn-warning">编辑</a>
+            {% if purchase_order.status == 'draft' %}
+            <form action="{{ url_for('views.delete_purchase_order', po_id=purchase_order.id) }}" method="POST" style="display: inline;">
+                <input type="submit" value="删除" class="btn btn-danger" onclick="return confirm('确定要删除此采购订单吗？');">
+            </form>
+            {% endif %}
+            <a href="{{ url_for('views.purchase_order_list') }}" class="btn btn-secondary">返回列表</a>
+        </div>
+    </div>
+    
+    <style>
+        .detail-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .status-badge.draft {
+            background-color: #6c757d;
+        }
+        
+        .status-badge.submitted {
+            background-color: #0d6efd;
+        }
+        
+        .status-badge.approved {
+            background-color: #198754;
+        }
+        
+        .status-badge.received {
+            background-color: #ffc107;
+        }
+        
+        .status-badge.invoiced {
+            background-color: #dc3545;
+        }
+        
+        .status-badge.closed {
+            background-color: #212529;
+        }
+        
+        .detail-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        
+        .info-group {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .info-group label {
+            font-weight: bold;
+            width: 120px;
+        }
+        
+        .detail-actions {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .detail-actions .btn {
+            margin: 0 10px;
+        }
+        
+        table {
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+        }
+        
+        table thead th {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        table tfoot td {
+            border-top: 2px solid #dee2e6;
+            font-size: 1.1em;
+        }
+    </style>
+{% endblock %}

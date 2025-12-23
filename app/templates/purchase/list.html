@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}采购订单列表 - 财务管理系统{% endblock %}
+
+{% block content %}
+    <h1>采购订单列表</h1>
+    <p>
+        <a href="{{ url_for('views.create_purchase_order') }}" class="btn btn-primary">新建采购订单</a>
+    </p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>订单号</th>
+                <th>订单日期</th>
+                <th>供应商</th>
+                <th>总金额</th>
+                <th>状态</th>
+                <th>制单人</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for po in purchase_orders %}
+            <tr>
+                <td><a href="{{ url_for('views.purchase_order_detail', po_id=po.id) }}">{{ po.po_number }}</a></td>
+                <td>{{ po.order_date.strftime('%Y-%m-%d') }}</td>
+                <td>{{ po.supplier.name }}</td>
+                <td>{{ po.total_amount }}</td>
+                <td>{{ po.status }}</td>
+                <td>{{ po.created_by }}</td>
+                <td>
+                    <a href="{{ url_for('views.edit_purchase_order', po_id=po.id) }}" class="btn btn-warning">编辑</a>
+                    {% if po.status == 'draft' %}
+                    <form action="{{ url_for('views.delete_purchase_order', po_id=po.id) }}" method="POST" style="display: inline;">
+                        <input type="submit" value="删除" class="btn btn-danger" onclick="return confirm('确定要删除此采购订单吗？');">
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {% if not purchase_orders %}
+    <p style="text-align: center; color: #666; margin-top: 30px;">暂无采购订单记录</p>
+    {% endif %}
+{% endblock %}

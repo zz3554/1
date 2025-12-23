@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}利润表{% endblock %}
+{% block content %}
+<h1>利润表</h1>
+
+<div class="profit-loss">
+    <div class="section">
+        <h2>收入</h2>
+        <table>
+            <tr>
+                <th>科目</th>
+                <th>金额</th>
+            </tr>
+            {% for item in income %}
+            <tr>
+                <td>{{ item.account.code }} {{ item.account.name }}</td>
+                <td>{{ item.balance }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th>收入总计</th>
+                <th>{{ total_income }}</th>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>费用</h2>
+        <table>
+            <tr>
+                <th>科目</th>
+                <th>金额</th>
+            </tr>
+            {% for item in expenses %}
+            <tr>
+                <td>{{ item.account.code }} {{ item.account.name }}</td>
+                <td>{{ item.balance }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th>费用总计</th>
+                <th>{{ total_expenses }}</th>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>利润</h2>
+        <table>
+            <tr>
+                <th>净利润</th>
+                <th>{{ profit }}</th>
+            </tr>
+        </table>
+    </div>
+</div>
+{% endblock %}

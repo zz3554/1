@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}报表查询{% endblock %}
+{% block content %}
+<h1>报表查询</h1>
+<div class="report-list">
+    <div class="report-item">
+        <h2>财务报表</h2>
+        <ul>
+            <li><a href="{{ url_for('views.balance_sheet') }}">资产负债表</a></li>
+            <li><a href="{{ url_for('views.profit_loss') }}">利润表</a></li>
+            <li><a href="{{ url_for('views.cash_flow_statement') }}">现金流量表</a></li>
+            <li><a href="{{ url_for('views.account_balance') }}">科目余额表</a></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

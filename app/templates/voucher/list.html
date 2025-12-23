@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}凭证列表 - 财务管理系统{% endblock %}
+
+{% block content %}
+    <h1>凭证列表</h1>
+    <p>
+        <a href="{{ url_for('views.create_voucher') }}" class="btn btn-primary">新建凭证</a>
+    </p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>凭证号</th>
+                <th>凭证日期</th>
+                <th>摘要</th>
+                <th>制单人</th>
+                <th>借方合计</th>
+                <th>贷方合计</th>
+                <th>状态</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for voucher in vouchers %}
+            <tr>
+                <td><a href="{{ url_for('views.voucher_detail', voucher_id=voucher.id) }}">{{ voucher.voucher_number }}</a></td>
+                <td>{{ voucher.voucher_date.strftime('%Y-%m-%d') }}</td>
+                <td>{{ voucher.summary }}</td>
+                <td>{{ voucher.prepared_by }}</td>
+                <td>{{ voucher.total_debit }}</td>
+                <td>{{ voucher.total_credit }}</td>
+                <td>{{ voucher.status }}</td>
+                <td>
+                    <a href="{{ url_for('views.edit_voucher', voucher_id=voucher.id) }}" class="btn btn-warning">编辑</a>
+                    {% if voucher.status == 'draft' %}
+                    <form action="{{ url_for('views.delete_voucher', voucher_id=voucher.id) }}" method="POST" style="display: inline;">
+                        <input type="submit" value="删除" class="btn btn-danger" onclick="return confirm('确定要删除此凭证吗？');">
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {% if not vouchers %}
+    <p style="text-align: center; color: #666; margin-top: 30px;">暂无凭证记录</p>
+    {% endif %}
+{% endblock %}

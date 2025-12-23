@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}编辑采购订单 - 财务管理系统{% endblock %}
+
+{% block content %}
+    <h1>编辑采购订单</h1>
+    
+    <form method="POST" action="" id="purchase-order-form">
+        {{ form.csrf_token }}
+        
+        <div class="form-group">
+            <label for="{{ form.po_number.id }}">{{ form.po_number.label }}</label>
+            {{ form.po_number(class="form-control") }}
+            {% if form.po_number.errors %}
+                <div class="error-message">{{ form.po_number.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.order_date.id }}">{{ form.order_date.label }}</label>
+            {{ form.order_date(class="form-control", type="date") }}
+            {% if form.order_date.errors %}
+                <div class="error-message">{{ form.order_date.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.supplier_id.id }}">{{ form.supplier_id.label }}</label>
+            {{ form.supplier_id(class="form-control") }}
+            {% if form.supplier_id.errors %}
+                <div class="error-message">{{ form.supplier_id.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.created_by.id }}">{{ form.created_by.label }}</label>
+            {{ form.created_by(class="form-control") }}
+            {% if form.created_by.errors %}
+                <div class="error-message">{{ form.created_by.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.status.id }}">{{ form.status.label }}</label>
+            {{ form.status(class="form-control") }}
+        </div>
+        
+        <h3>采购订单明细</h3>
+        <table class="table table-bordered" id="order-details">
+            <thead>
+                <tr>
+                    <th>产品名称</th>
+                    <th>数量</th>
+                    <th>单价</th>
+                    <th>金额</th>
+                    <th>会计科目</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for detail_form in form.details %}
+                <tr class="detail-row">
+                    <td>
+                        <input type="text" name="{{ detail_form.product_name.name }}" class="form-control" value="{{ detail_form.product_name.data if detail_form.product_name.data else '' }}">
+                        {% if detail_form.product_name.errors %}
+                            <div class="error-message">{{ detail_form.product_name.errors[0] }}</div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <input type="number" name="{{ detail_form.quantity.name }}" class="form-control quantity" step="0.01" min="0.01" value="{{ detail_form.quantity.data if detail_form.quantity.data else '' }}">
+                        {% if detail_form.quantity.errors %}
+                            <div class="error-message">{{ detail_form.quantity.errors[0] }}</div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <input type="number" name="{{ detail_form.unit_price.name }}" class="form-control unit-price" step="0.01" min="0.01" value="{{ detail_form.unit_price.data if detail_form.unit_price.data else '' }}">
+                        {% if detail_form.unit_price.errors %}
+                            <div class="error-message">{{ detail_form.unit_price.errors[0] }}</div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <input type="number" name="{{ detail_form.amount.name }}" class="form-control amount" step="0.01" readonly value="{{ detail_form.amount.data if detail_form.amount.data else '' }}">
+                    </td>
+                    <td>
+                        <select name="{{ detail_form.account_id.name }}" class="form-control">
+                            {% for value, label in detail_form.account_id.choices %}
+                            <option value="{{ value }}" {{ 'selected' if detail_form.account_id.data == value else '' }}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                    <td>
+                        {% if loop.index0 > 0 %}
+                        <button type="button" class="btn btn-danger remove-row">删除</button>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="form-group">
+            <button type="button" class="btn btn-success" id="add-row">添加行</button>
+        </div>
+        
+        <div class="form-group text-right">
+            <label for="{{ form.total_amount.id }}"><strong>{{ form.total_amount.label }}</strong></label>
+            {{ form.total_amount(class="form-control total-amount", style="width: 200px; display: inline;") }}
+        </div>
+        
+        <div class="form-group">
+            <input type="submit" value="保存更改" class="btn btn-primary">
+            <a href="{{ url_for('views.purchase_order_detail', po_id=purchase_order.id) }}" class="btn btn-secondary">取消</a>
+        </div>
+    </form>
+    
+    <script>
+        // 动态计算金额
+        function calculateAmount(row) {
+            const quantity = parseFloat(row.querySelector('.quantity').value) || 0;
+            const unitPrice = parseFloat(row.querySelector('.unit-price').value) || 0;
+            const amount = quantity * unitPrice;
+            row.querySelector('.amount').value = amount.toFixed(2);
+            calculateTotal();
+        }
+        
+        // 计算总金额
+        function calculateTotal() {
+            let total = 0;
+            document.querySelectorAll('.amount').forEach(input => {
+                total += parseFloat(input.value) || 0;
+            });
+            document.querySelector('.total-amount').value = total.toFixed(2);
+        }
+        
+        // 事件监听：计算金额
+        document.querySelectorAll('.quantity, .unit-price').forEach(input => {
+            input.addEventListener('input', function() {
+                calculateAmount(this.closest('.detail-row'));
+            });
+        });
+        
+        // 初始计算总金额
+        calculateTotal();
+        
+        // 添加新行
+        document.getElementById('add-row').addEventListener('click', function() {
+            const tbody = document.querySelector('#order-details tbody');
+            const rows = tbody.querySelectorAll('.detail-row');
+            const lastRow = rows[rows.length - 1];
+            const newRow = lastRow.cloneNode(true);
+            
+            // 清空输入值
+            newRow.querySelectorAll('input').forEach(input => {
+                input.value = '';
+            });
+            
+            // 更新名称属性中的索引
+            newRow.querySelectorAll('input, select').forEach(input => {
+                const name = input.name;
+                const index = parseInt(name.match(/\[(\d+)\]/)[1]);
+                const newIndex = index + 1;
+                input.name = name.replace(/\[\d+\]/, `[${newIndex}]`);
+            });
+            
+            // 添加删除按钮事件
+            const removeButton = newRow.querySelector('.remove-row');
+            removeButton.addEventListener('click', function() {
+                this.closest('.detail-row').remove();
+                calculateTotal();
+            });
+            
+            // 添加数量和单价的输入事件
+            newRow.querySelectorAll('.quantity, .unit-price').forEach(input => {
+                input.addEventListener('input', function() {
+                    calculateAmount(this.closest('.detail-row'));
+                });
+            });
+            
+            tbody.appendChild(newRow);
+        });
+        
+        // 删除行事件
+        document.querySelectorAll('.remove-row').forEach(button => {
+            button.addEventListener('click', function() {
+                this.closest('.detail-row').remove();
+                calculateTotal();
+            });
+        });
+    </script>
+{% endblock %}

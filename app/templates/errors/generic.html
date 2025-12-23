@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}出错了 - 财务管理系统{% endblock %}
+
+{% block content %}
+    <h1>出错了</h1>
+    <div style="padding: 20px; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 5px; margin: 20px 0;">
+        <h3>错误信息</h3>
+        <p>{{ error }}</p>
+    </div>
+    
+    <div style="margin: 20px 0;">
+        <a href="{{ url_for('views.voucher_list') }}" class="btn btn-primary">返回凭证列表</a>
+        <a href="{{ url_for('views.create_voucher') }}" class="btn btn-success">新建凭证</a>
+    </div>
+{% endblock %}

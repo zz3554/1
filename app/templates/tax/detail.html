@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>税务申报详情</h2>
+    
+    <div style="margin-bottom: 20px;">
+        <a href="{{ url_for('views.edit_tax_declaration', declaration_id=tax_declaration.id) }}" class="btn btn-primary">编辑</a>
+        <a href="{{ url_for('views.tax_declaration_list') }}" class="btn btn-secondary">返回列表</a>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            基本信息
+        </div>
+        <div class="card-body">
+            <table class="table table-borderless">
+                <tr>
+                    <th style="width: 200px;">申报单号</th>
+                    <td>{{ tax_declaration.declaration_code }}</td>
+                </tr>
+                <tr>
+                    <th>申报期间</th>
+                    <td>{{ tax_declaration.period }}</td>
+                </tr>
+                <tr>
+                    <th>税务类型</th>
+                    <td>{{ tax_declaration.tax_type }}</td>
+                </tr>
+                <tr>
+                    <th>申报日期</th>
+                    <td>{{ tax_declaration.declaration_date }}</td>
+                </tr>
+                <tr>
+                    <th>申报金额</th>
+                    <td>{{ tax_declaration.total_amount }}</td>
+                </tr>
+                <tr>
+                    <th>已缴金额</th>
+                    <td>{{ tax_declaration.paid_amount }}</td>
+                </tr>
+                <tr>
+                    <th>缴纳日期</th>
+                    <td>{{ tax_declaration.payment_date or '未缴纳' }}</td>
+                </tr>
+                <tr>
+                    <th>申报状态</th>
+                    <td>
+                        {% if tax_declaration.status == 'draft' %}
+                            <span style="color: orange;">草稿</span>
+                        {% elif tax_declaration.status == 'submitted' %}
+                            <span style="color: blue;">已提交</span>
+                        {% elif tax_declaration.status == 'approved' %}
+                            <span style="color: green;">已审批</span>
+                        {% elif tax_declaration.status == 'paid' %}
+                            <span style="color: purple;">已缴纳</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <th>申报人</th>
+                    <td>{{ tax_declaration.created_by }}</td>
+                </tr>
+                <tr>
+                    <th>创建时间</th>
+                    <td>{{ tax_declaration.created_at }}</td>
+                </tr>
+                <tr>
+                    <th>更新时间</th>
+                    <td>{{ tax_declaration.updated_at }}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    
+    {% if tax_declaration.notes %}
+    <div class="card" style="margin-top: 20px;">
+        <div class="card-header">
+            备注
+        </div>
+        <div class="card-body">
+            <p>{{ tax_declaration.notes }}</p>
+        </div>
+    </div>
+    {% endif %}
+    
+    <div class="card" style="margin-top: 20px;">
+        <div class="card-header">
+            操作
+        </div>
+        <div class="card-body">
+            {% if tax_declaration.status == 'draft' %}
+                <form action="{{ url_for('views.delete_tax_declaration', declaration_id=tax_declaration.id) }}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('确定要删除这条税务申报吗？')">删除</button>
+                </form>
+            {% elif tax_declaration.status == 'submitted' %}
+                <form action="{{ url_for('views.approve_tax_declaration', declaration_id=tax_declaration.id) }}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-success" onclick="return confirm('确定要审批这条税务申报吗？')">审批</button>
+                </form>
+            {% endif %}
+            
+            {% if tax_declaration.status in ['submitted', 'approved'] %}
+                <form action="{{ url_for('views.mark_tax_declaration_paid', declaration_id=tax_declaration.id) }}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-warning" onclick="return confirm('确定要标记这条税务申报为已缴纳吗？')">标记已缴</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

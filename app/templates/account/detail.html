@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>科目详情</h2>
+    
+    <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+            科目信息
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label><strong>科目编码：</strong></label>
+                        <p>{{ account.code }}</p>
+                    </div>
+                    <div class="form-group">
+                        <label><strong>科目名称：</strong></label>
+                        <p>{{ account.name }}</p>
+                    </div>
+                    <div class="form-group">
+                        <label><strong>科目类别：</strong></label>
+                        <p>{{ account.category }}</p>
+                    </div>
+                    <div class="form-group">
+                        <label><strong>科目类型：</strong></label>
+                        <p>{{ account.type }}</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label><strong>上级科目：</strong></label>
+                        <p>{{ account.parent.code }} - {{ account.parent.name if account.parent else '无' }}</p>
+                    </div>
+                    <div class="form-group">
+                        <label><strong>余额方向：</strong></label>
+                        <p>{{ account.balance_direction }}</p>
+                    </div>
+                    <div class="form-group">
+                        <label><strong>状态：</strong></label>
+                        <p>{{ '启用' if account.status else '停用' }}</p>
+                    </div>
+                    <div class="form-group">
+                        <label><strong>创建时间：</strong></label>
+                        <p>{{ account.created_at }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <a href="{{ url_for('views.edit_account', account_id=account.id) }}" class="btn btn-primary">编辑</a>
+        <a href="{{ url_for('views.account_list') }}" class="btn btn-secondary">返回科目列表</a>
+    </div>
+{% endblock %}

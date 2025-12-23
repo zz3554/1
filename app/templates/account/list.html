@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>科目列表</h2>
+    
+    <div style="margin-bottom: 20px;">
+        <a href="{{ url_for('views.create_account') }}" class="btn btn-primary">新建科目</a>
+    </div>
+    
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>科目编码</th>
+                <th>科目名称</th>
+                <th>科目类别</th>
+                <th>科目类型</th>
+                <th>上级科目</th>
+                <th>余额方向</th>
+                <th>状态</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for account in accounts %}
+            <tr>
+                <td>{{ account.code }}</td>
+                <td>{{ account.name }}</td>
+                <td>{{ account.category }}</td>
+                <td>{{ account.type }}</td>
+                <td>{{ account.parent.code }} - {{ account.parent.name if account.parent else '无' }}</td>
+                <td>{{ account.balance_direction }}</td>
+                <td>{{ '启用' if account.status else '停用' }}</td>
+                <td>
+                    <a href="{{ url_for('views.account_detail', account_id=account.id) }}" class="btn btn-info btn-sm">详情</a>
+                    <a href="{{ url_for('views.edit_account', account_id=account.id) }}" class="btn btn-primary btn-sm">编辑</a>
+                    <form action="{{ url_for('views.delete_account', account_id=account.id) }}" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('确定要删除这条科目吗？')">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" style="text-align: center;">暂无科目记录</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

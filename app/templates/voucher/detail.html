@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}凭证详情 - 财务管理系统{% endblock %}
+
+{% block content %}
+    <h1>凭证详情</h1>
+    
+    <div style="margin-bottom: 20px;">
+        <a href="{{ url_for('views.voucher_list') }}" class="btn btn-primary">返回列表</a>
+        <a href="{{ url_for('views.edit_voucher', voucher_id=voucher.id) }}" class="btn btn-warning">编辑</a>
+    </div>
+    
+    <div style="margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
+        <div style="display: inline-block; width: 200px;"><strong>凭证号：</strong></div>
+        <div style="display: inline-block;">{{ voucher.voucher_number }}</div>
+    </div>
+    
+    <div style="margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
+        <div style="display: inline-block; width: 200px;"><strong>凭证日期：</strong></div>
+        <div style="display: inline-block;">{{ voucher.voucher_date.strftime('%Y-%m-%d') }}</div>
+    </div>
+    
+    <div style="margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
+        <div style="display: inline-block; width: 200px; vertical-align: top;"><strong>凭证摘要：</strong></div>
+        <div style="display: inline-block;">{{ voucher.summary }}</div>
+    </div>
+    
+    <div style="margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
+        <div style="display: inline-block; width: 200px;"><strong>制单人：</strong></div>
+        <div style="display: inline-block;">{{ voucher.prepared_by }}</div>
+    </div>
+    
+    <div style="margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
+        <div style="display: inline-block; width: 200px;"><strong>状态：</strong></div>
+        <div style="display: inline-block;">{{ voucher.status }}</div>
+    </div>
+    
+    <h3>凭证明细</h3>
+    
+    <table class="detail-table">
+        <thead>
+            <tr>
+                <th>科目</th>
+                <th>借方金额</th>
+                <th>贷方金额</th>
+                <th>摘要</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for detail in voucher.details %}
+            <tr>
+                <td>{{ detail.account.code }} - {{ detail.account.name }}</td>
+                <td>{{ detail.debit }}</td>
+                <td>{{ detail.credit }}</td>
+                <td>{{ detail.description or '-' }}</td>
+            </tr>
+            {% endfor %}
+            <tr style="font-weight: bold;">
+                <td>合计</td>
+                <td>{{ voucher.total_debit }}</td>
+                <td>{{ voucher.total_credit }}</td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div style="margin-top: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
+        <div style="display: inline-block; width: 200px;"><strong>创建时间：</strong></div>
+        <div style="display: inline-block;">{{ voucher.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</div>
+    </div>
+    
+    <div style="margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
+        <div style="display: inline-block; width: 200px;"><strong>更新时间：</strong></div>
+        <div style="display: inline-block;">{{ voucher.updated_at.strftime('%Y-%m-%d %H:%M:%S') }}</div>
+    </div>
+{% endblock %}

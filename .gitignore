@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+*.whl
+
+# Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Environment variables (敏感信息！)
+.env
+.env.local
+.env.development
+.env.production
+
+# Logs and databases
+*.log
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db

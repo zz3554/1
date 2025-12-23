@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>新建税务申报</h2>
+    
+    <form action="" method="POST">
+        {{ form.hidden_tag() }}
+        
+        <div class="form-group">
+            {{ form.declaration_code.label }}<br>
+            {{ form.declaration_code(class="form-control", readonly="readonly", placeholder="自动生成") }}
+        </div>
+        
+        <div class="form-group">
+            {{ form.period.label }}<br>
+            {{ form.period(class="form-control", placeholder="格式：YYYY-MM") }}
+            {% if form.period.errors %}
+                <div style="color: red;">{{ form.period.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.declaration_date.label }}<br>
+            {{ form.declaration_date(class="form-control") }}
+            {% if form.declaration_date.errors %}
+                <div style="color: red;">{{ form.declaration_date.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.tax_type.label }}<br>
+            {{ form.tax_type(class="form-control") }}
+            {% if form.tax_type.errors %}
+                <div style="color: red;">{{ form.tax_type.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.status.label }}<br>
+            {{ form.status(class="form-control") }}
+            {% if form.status.errors %}
+                <div style="color: red;">{{ form.status.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.total_amount.label }}<br>
+            {{ form.total_amount(class="form-control") }}
+            {% if form.total_amount.errors %}
+                <div style="color: red;">{{ form.total_amount.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.paid_amount.label }}<br>
+            {{ form.paid_amount(class="form-control") }}
+            {% if form.paid_amount.errors %}
+                <div style="color: red;">{{ form.paid_amount.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.payment_date.label }}<br>
+            {{ form.payment_date(class="form-control") }}
+            {% if form.payment_date.errors %}
+                <div style="color: red;">{{ form.payment_date.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.notes.label }}<br>
+            {{ form.notes(class="form-control", rows=4) }}
+            {% if form.notes.errors %}
+                <div style="color: red;">{{ form.notes.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.created_by.label }}<br>
+            {{ form.created_by(class="form-control") }}
+            {% if form.created_by.errors %}
+                <div style="color: red;">{{ form.created_by.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div style="margin-top: 20px;">
+            {{ form.submit(class="btn btn-primary") }}
+            <a href="{{ url_for('views.tax_declaration_list') }}" class="btn btn-secondary">取消</a>
+        </div>
+    </form>
+{% endblock %}

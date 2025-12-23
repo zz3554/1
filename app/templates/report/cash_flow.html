@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block title %}现金流量表{% endblock %}
+{% block content %}
+<h1>现金流量表</h1>
+
+<div class="cash-flow-statement">
+    <div class="section">
+        <h2>经营活动产生的现金流量</h2>
+        
+        <h3>经营活动现金流入</h3>
+        <table>
+            <tr>
+                <th>项目</th>
+                <th>金额</th>
+            </tr>
+            {% for item in operating_cash_flow.inflows %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.amount }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th>经营活动现金流入小计</th>
+                <th>{{ operating_cash_flow.inflows | sum(attribute='amount') }}</th>
+            </tr>
+        </table>
+
+        <h3>经营活动现金流出</h3>
+        <table>
+            <tr>
+                <th>项目</th>
+                <th>金额</th>
+            </tr>
+            {% for item in operating_cash_flow.outflows %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.amount }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th>经营活动现金流出小计</th>
+                <th>{{ operating_cash_flow.outflows | sum(attribute='amount') }}</th>
+            </tr>
+        </table>
+
+        <table>
+            <tr>
+                <th>经营活动产生的现金流量净额</th>
+                <th>{{ operating_cash_flow.net_amount }}</th>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>投资活动产生的现金流量</h2>
+        
+        <h3>投资活动现金流入</h3>
+        <table>
+            <tr>
+                <th>项目</th>
+                <th>金额</th>
+            </tr>
+            {% for item in investing_cash_flow.inflows %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.amount }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th>投资活动现金流入小计</th>
+                <th>{{ investing_cash_flow.inflows | sum(attribute='amount') }}</th>
+            </tr>
+        </table>
+
+        <h3>投资活动现金流出</h3>
+        <table>
+            <tr>
+                <th>项目</th>
+                <th>金额</th>
+            </tr>
+            {% for item in investing_cash_flow.outflows %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.amount }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th>投资活动现金流出小计</th>
+                <th>{{ investing_cash_flow.outflows | sum(attribute='amount') }}</th>
+            </tr>
+        </table>
+
+        <table>
+            <tr>
+                <th>投资活动产生的现金流量净额</th>
+                <th>{{ investing_cash_flow.net_amount }}</th>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>筹资活动产生的现金流量</h2>
+        
+        <h3>筹资活动现金流入</h3>
+        <table>
+            <tr>
+                <th>项目</th>
+                <th>金额</th>
+            </tr>
+            {% for item in financing_cash_flow.inflows %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.amount }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th>筹资活动现金流入小计</th>
+                <th>{{ financing_cash_flow.inflows | sum(attribute='amount') }}</th>
+            </tr>
+        </table>
+
+        <h3>筹资活动现金流出</h3>
+        <table>
+            <tr>
+                <th>项目</th>
+                <th>金额</th>
+            </tr>
+            {% for item in financing_cash_flow.outflows %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.amount }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th>筹资活动现金流出小计</th>
+                <th>{{ financing_cash_flow.outflows | sum(attribute='amount') }}</th>
+            </tr>
+        </table>
+
+        <table>
+            <tr>
+                <th>筹资活动产生的现金流量净额</th>
+                <th>{{ financing_cash_flow.net_amount }}</th>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>现金及现金等价物净增加额</h2>
+        <table>
+            <tr>
+                <th>项目</th>
+                <th>金额</th>
+            </tr>
+            <tr>
+                <td>经营活动产生的现金流量净额</td>
+                <td>{{ operating_cash_flow.net_amount }}</td>
+            </tr>
+            <tr>
+                <td>投资活动产生的现金流量净额</td>
+                <td>{{ investing_cash_flow.net_amount }}</td>
+            </tr>
+            <tr>
+                <td>筹资活动产生的现金流量净额</td>
+                <td>{{ financing_cash_flow.net_amount }}</td>
+            </tr>
+            <tr>
+                <th>现金及现金等价物净增加额</th>
+                <th>{{ total_cash_flow }}</th>
+            </tr>
+        </table>
+
+        <h2>期末现金及现金等价物余额</h2>
+        <table>
+            <tr>
+                <th>项目</th>
+                <th>金额</th>
+            </tr>
+            <tr>
+                <td>期末现金及现金等价物余额</td>
+                <td>{{ cash_equivalents }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+{% endblock %}

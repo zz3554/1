@@ -1,0 +1,20 @@
+# 退出嵌套环境的命令序列
+# 执行以下命令可以退出嵌套的虚拟环境和子shell
+exit
+exit
+exit
+
+# 检查当前状态
+pwd
+echo $VIRTUAL_ENV
+
+# 重新进入项目目录和虚拟环境
+cd /opt/caiwuxitong
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 安装Flask-Login
+pip install Flask-Login>=0.6.0,<0.7.0 -i https://pypi.tuna.tsinghua.edu.cn/simple/
+
+# 验证安装
+python -c "import flask_login; print('Flask-Login installed:', flask_login.__version__)"

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}编辑凭证 - 财务管理系统{% endblock %}
+
+{% block content %}
+    <h1>编辑凭证</h1>
+    
+    <form method="POST" action="">
+        {{ form.hidden_tag() }}
+        
+        <div class="form-group">
+            {{ form.voucher_number.label }}
+            {{ form.voucher_number(class="form-control") }}
+            {% if form.voucher_number.errors %}
+                <div style="color: red;">{{ form.voucher_number.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.voucher_date.label }}
+            {{ form.voucher_date(class="form-control") }}
+            {% if form.voucher_date.errors %}
+                <div style="color: red;">{{ form.voucher_date.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.summary.label }}
+            {{ form.summary(class="form-control", rows=3) }}
+            {% if form.summary.errors %}
+                <div style="color: red;">{{ form.summary.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.prepared_by.label }}
+            {{ form.prepared_by(class="form-control") }}
+            {% if form.prepared_by.errors %}
+                <div style="color: red;">{{ form.prepared_by.errors[0] }}</div>
+            {% endif %}
+        </div>
+        
+        <h3>凭证明细</h3>
+        
+        <table class="detail-table">
+            <thead>
+                <tr>
+                    <th>科目</th>
+                    <th>借方金额</th>
+                    <th>贷方金额</th>
+                    <th>摘要</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for detail_form in form.details %}
+                <tr>
+                    <td>
+                        {{ detail_form.id }}
+                        {{ detail_form.account_id(class="form-control") }}
+                        {% if detail_form.account_id.errors %}
+                            <div style="color: red;">{{ detail_form.account_id.errors[0] }}</div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {{ detail_form.debit(class="form-control") }}
+                        {% if detail_form.debit.errors %}
+                            <div style="color: red;">{{ detail_form.debit.errors[0] }}</div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {{ detail_form.credit(class="form-control") }}
+                        {% if detail_form.credit.errors %}
+                            <div style="color: red;">{{ detail_form.credit.errors[0] }}</div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <textarea name="{{ detail_form.description.name }}" class="form-control" rows="2">
+                            {{ detail_form.description.data if detail_form.description.data else '' }}
+                        </textarea>
+                        {% if detail_form.description.errors %}
+                            <div style="color: red;">{{ detail_form.description.errors[0] }}</div>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        {% if form.errors and 'details' in form.errors %}
+            {% for field, errors in form.errors['details'][0].items() %}
+                {% for error in errors %}
+                    <div style="color: red;">{{ error }}</div>
+                {% endfor %}
+            {% endfor %}
+        {% endif %}
+        
+        <div class="action-buttons">
+            <input type="submit" value="更新凭证" class="btn btn-success">
+            <a href="{{ url_for('views.voucher_list') }}" class="btn btn-primary">取消</a>
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}个人资料{% endblock %}
+{% block content %}
+<h1>个人资料</h1>
+<div class="profile-info">
+    <table>
+        <tr>
+            <th>用户名:</th>
+            <td>{{ current_user.username }}</td>
+        </tr>
+        <tr>
+            <th>邮箱:</th>
+            <td>{{ current_user.email }}</td>
+        </tr>
+        <tr>
+            <th>角色:</th>
+            <td>{{ current_user.role }}</td>
+        </tr>
+        <tr>
+            <th>注册时间:</th>
+            <td>{{ current_user.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        </tr>
+        <tr>
+            <th>状态:</th>
+            <td>{{ '启用' if current_user.status else '禁用' }}</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}

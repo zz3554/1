@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}科目余额表{% endblock %}
+{% block content %}
+<h1>科目余额表</h1>
+
+<table>
+    <tr>
+        <th>科目代码</th>
+        <th>科目名称</th>
+        <th>类别</th>
+        <th>余额</th>
+    </tr>
+    {% for item in account_balances %}
+    <tr>
+        <td>{{ item.account.code }}</td>
+        <td>{{ item.account.name }}</td>
+        <td>{{ item.account.category }}</td>
+        <td>{{ item.balance }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

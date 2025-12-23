@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}供应商列表 - 财务管理系统{% endblock %}
+
+{% block content %}
+    <h1>供应商列表</h1>
+    <p>
+        <a href="{{ url_for('views.create_supplier') }}" class="btn btn-primary">新建供应商</a>
+    </p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>供应商编码</th>
+                <th>供应商名称</th>
+                <th>联系人</th>
+                <th>联系电话</th>
+                <th>电子邮箱</th>
+                <th>纳税人识别号</th>
+                <th>状态</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for supplier in suppliers %}
+            <tr>
+                <td><a href="{{ url_for('views.supplier_detail', supplier_id=supplier.id) }}">{{ supplier.supplier_code }}</a></td>
+                <td>{{ supplier.name }}</td>
+                <td>{{ supplier.contact_person or '' }}</td>
+                <td>{{ supplier.phone or '' }}</td>
+                <td>{{ supplier.email or '' }}</td>
+                <td>{{ supplier.tax_id or '' }}</td>
+                <td>{{ '启用' if supplier.status else '禁用' }}</td>
+                <td>
+                    <a href="{{ url_for('views.edit_supplier', supplier_id=supplier.id) }}" class="btn btn-warning">编辑</a>
+                    <form action="{{ url_for('views.delete_supplier', supplier_id=supplier.id) }}" method="POST" style="display: inline;">
+                        <input type="submit" value="删除" class="btn btn-danger" onclick="return confirm('确定要删除此供应商吗？');">
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {% if not suppliers %}
+    <p style="text-align: center; color: #666; margin-top: 30px;">暂无供应商记录</p>
+    {% endif %}
+{% endblock %}
